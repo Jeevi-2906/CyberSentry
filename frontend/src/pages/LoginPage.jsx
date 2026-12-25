@@ -39,7 +39,7 @@ export function LoginPage() {
             <Shield className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-white">ScamTrace AI</h1>
+            <h1 className="text-xl font-bold text-white">CyberSentry</h1>
             <p className="text-xs text-cyan-400">Detect Connections. Discover Campaigns. Protect Citizens.</p>
           </div>
         </div>

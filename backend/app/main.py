@@ -16,7 +16,7 @@ from app.routes import (
 )
 
 app = FastAPI(
-    title="ScamTrace AI API",
+    title="CyberSentry API",
     description="AI-Based Cyber Patrolling and Digital Intelligence Platform - TN Police Hackathon 2026",
     version="1.0.0",
 )
@@ -45,4 +45,4 @@ app.include_router(settings_routes.router)
 
 @app.get("/api/health")
 def health_check():
-    return {"status": "ok", "service": "ScamTrace AI"}
+    return {"status": "ok", "service": "CyberSentry"}

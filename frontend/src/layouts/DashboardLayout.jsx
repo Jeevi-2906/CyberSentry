@@ -45,7 +45,7 @@ export function DashboardLayout() {
             <Shield className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-base font-bold tracking-tight text-white">ScamTrace AI</h1>
+            <h1 className="text-base font-bold tracking-tight text-white">CyberSentry</h1>
             <p className="text-[11px] text-cyan-400">Cyber Intelligence Unit</p>
           </div>
         </div>
@@ -95,7 +95,7 @@ export function DashboardLayout() {
       <div className="flex-1 flex flex-col min-w-0">
         <header className="h-14 border-b border-slate-800 bg-navy-900/70 px-6 flex items-center justify-between">
           <p className="text-xs text-slate-400 tracking-wide">
-            <span className="text-cyan-400 font-semibold">ScamTrace AI</span> — Detect Connections. Discover Campaigns. Protect Citizens.
+            <span className="text-cyan-400 font-semibold">CyberSentry</span> — Detect Connections. Discover Campaigns. Protect Citizens.
           </p>
           <span className="text-xs font-mono text-slate-400">TN Police Hackathon 2026</span>
         </header>

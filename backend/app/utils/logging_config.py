@@ -6,7 +6,7 @@ def configure_logging() -> logging.Logger:
         level=logging.INFO,
         format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
     )
-    return logging.getLogger("scamtrace")
+    return logging.getLogger("cybersentry")
 
 
 logger = configure_logging()

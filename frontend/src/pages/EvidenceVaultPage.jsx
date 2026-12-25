@@ -39,7 +39,7 @@ export function EvidenceVaultPage() {
         </p>
       </div>
 
-      <DisclaimerBanner text="Evidence Integrity Note: SHA-256 verification confirms that an evidence artifact stored in ScamTrace AI has not been modified since collection. Hashing alone does not prove external website authenticity or legal ownership." />
+      <DisclaimerBanner text="Evidence Integrity Note: SHA-256 verification confirms that an evidence artifact stored in CyberSentry has not been modified since collection. Hashing alone does not prove external website authenticity or legal ownership." />
 
       {records.length === 0 ? (
         <div className="bg-navy-900 border border-slate-800 rounded-lg p-6 text-sm text-slate-400">

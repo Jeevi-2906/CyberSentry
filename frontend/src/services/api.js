@@ -1,15 +1,15 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api'
 
 export function getToken() {
-  return localStorage.getItem('scamtrace_token')
+  return localStorage.getItem('cybersentry_token')
 }
 
 export function setToken(token) {
-  localStorage.setItem('scamtrace_token', token)
+  localStorage.setItem('cybersentry_token', token)
 }
 
 export function clearToken() {
-  localStorage.removeItem('scamtrace_token')
+  localStorage.removeItem('cybersentry_token')
 }
 
 async function request(path, options = {}) {
@@ -29,7 +29,7 @@ async function request(path, options = {}) {
 
   if (res.status === 401) {
     clearToken()
-    window.dispatchEvent(new Event('scamtrace:unauthorized'))
+    window.dispatchEvent(new Event('cybersentry:unauthorized'))
   }
 
   if (!res.ok) {
@@ -85,7 +85,7 @@ export const api = {
     const url = window.URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `ScamTrace_Report_${investigationCode || investigationId}.pdf`
+    a.download = `CyberSentry_Report_${investigationCode || investigationId}.pdf`
     document.body.appendChild(a)
     a.click()
     a.remove()

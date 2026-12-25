@@ -6,7 +6,7 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
-    app_name: str = "ScamTrace AI"
+    app_name: str = "CyberSentry"
     app_env: str = "development"
     secret_key: str = "scamtrace-tnpolice-hackathon-2026-change-in-prod"
     access_token_expire_minutes: int = 480

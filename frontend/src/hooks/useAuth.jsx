@@ -26,8 +26,8 @@ export function AuthProvider({ children }) {
     init()
 
     const handleUnauth = () => setOfficer(null)
-    window.addEventListener('scamtrace:unauthorized', handleUnauth)
-    return () => window.removeEventListener('scamtrace:unauthorized', handleUnauth)
+    window.addEventListener('cybersentry:unauthorized', handleUnauth)
+    return () => window.removeEventListener('cybersentry:unauthorized', handleUnauth)
   }, [])
 
   const login = async (username, password) => {

@@ -1,4 +1,4 @@
-# ScamTrace AI — AI-Based Cyber Patrolling and Digital Intelligence
+# CyberSentry — AI-Based Cyber Patrolling and Digital Intelligence
 
 **Tagline:** *Detect Connections. Discover Campaigns. Protect Citizens.*  
 **Event:** TN Police Hackathon 2026 — AI-Based Cyber Patrolling and Digital Intelligence
@@ -7,7 +7,7 @@
 
 ## 1. What the Project Does
 
-ScamTrace AI is an end-to-end cyber investigation platform that inspects suspicious websites in a read-only isolated browser sandbox, generates a six-category **Scam DNA** digital fingerprint for each domain, computes explainable pairwise similarity scores, discovers linked **Fraud Campaigns** using graph clustering, correlates extracted indicators with citizen complaint records, verifies evidence integrity via **SHA-256** hashing, and exports **ReportLab PDF** investigation reports.
+CyberSentry is an end-to-end cyber investigation platform that inspects suspicious websites in a read-only isolated browser sandbox, generates a six-category **Scam DNA** digital fingerprint for each domain, computes explainable pairwise similarity scores, discovers linked **Fraud Campaigns** using graph clustering, correlates extracted indicators with citizen complaint records, verifies evidence integrity via **SHA-256** hashing, and exports **ReportLab PDF** investigation reports.
 
 > **Important Investigative Principle:** Digital fingerprint similarity, cluster links, and cryptographic hashes are investigative leads for authorised human review. They do **not** prove common ownership, website authenticity, or criminal activity.
 
@@ -24,7 +24,7 @@ ScamTrace AI is an end-to-end cyber investigation platform that inspects suspici
 ## 3. Architecture
 
 ```text
-scamtrace-ai/
+cybersentry/
 ├── backend/
 │   ├── app/
 │   │   ├── algorithms/       # Inspector (SSRF guard), Text, Structure, Visual, Identifiers, Technical, DNA Engine, Risk, NetworkX
