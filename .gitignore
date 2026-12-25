@@ -1,0 +1,25 @@
+# Environment & Secrets
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite
+*.db
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Generated Runtime Artifacts
+screenshots/*.png
+reports/*.pdf
+
+# OS / Editor
+.DS_Store
+Thumbs.db

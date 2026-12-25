@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapid Yield Trade - Fast Growth Desk</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Verdana, Geneva, sans-serif; background: #1a0b0e; color: #fcecef; line-height: 1.5; }
+    header { background: #2c1015; border-bottom: 3px solid #f59e0b; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 20px; font-weight: bold; color: #fbbf24; }
+    nav a { color: #fde68a; text-decoration: none; margin-left: 16px; font-size: 13px; }
+    .banner { padding: 40px 28px; background: #240d12; text-align: left; max-width: 980px; margin: 20px auto; border-radius: 10px; border: 1px solid #991b1b; }
+    .banner h1 { font-size: 30px; color: #fbbf24; margin-bottom: 10px; }
+    .banner p { color: #f5d0d6; font-size: 15px; }
+    .grid-two { max-width: 980px; margin: 24px auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .tier { background: #2a1217; border: 1px solid #b45309; padding: 20px; border-radius: 8px; }
+    .tier h2 { color: #fbbf24; font-size: 18px; margin-bottom: 8px; }
+    .tier .yield { font-size: 22px; color: #f87171; font-weight: bold; margin-bottom: 8px; }
+    .payment-panel { max-width: 980px; margin: 24px auto; background: #2a1217; border: 1px solid #f59e0b; border-radius: 8px; padding: 22px; }
+    .upi-highlight { background: #140709; border: 1px solid #fbbf24; padding: 12px; margin: 12px 0; font-family: monospace; color: #fde68a; }
+    .testimonial { max-width: 980px; margin: 20px auto; padding: 18px; background: #220e12; border-left: 4px solid #f59e0b; font-size: 14px; }
+    form input, form button { padding: 9px; margin-right: 8px; margin-top: 8px; border-radius: 4px; border: 1px solid #7f1d1d; }
+    form input { background: #140709; color: #fff; }
+    form button { background: #f59e0b; color: #1a0b0e; font-weight: bold; cursor: pointer; }
+    footer { text-align: center; padding: 18px; font-size: 13px; color: #d6a4ad; border-top: 1px solid #4c1d24; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">RAPID YIELD TRADE</div>
+    <nav>
+      <a href="#tiers">Growth Tiers</a>
+      <a href="#upi">UPI Settlement</a>
+      <a href="#reviews">Member Payouts</a>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <h1>Guaranteed Daily Returns &amp; Instant VIP Withdrawal</h1>
+    <p>Rapid Yield Trade helps retail members double your capital in 30 days through high-frequency automated pools. Minimum deposit Rs. 5,000 with assured daily returns.</p>
+  </section>
+
+  <section id="tiers" class="grid-two">
+    <div class="tier">
+      <h2>Turbo Pool 1</h2>
+      <div class="yield">5.5% Assured Daily Return</div>
+      <p>Minimum deposit Rs. 5,000. Instant VIP withdrawal directly to your bank account within minutes.</p>
+    </div>
+    <div class="tier">
+      <h2>Turbo Pool 2</h2>
+      <div class="yield">9.0% Assured Daily Return</div>
+      <p>Minimum deposit Rs. 25,000. Double your capital in 30 days with 24/7 Telegram &amp; WhatsApp Desk.</p>
+    </div>
+  </section>
+
+  <section id="upi" class="payment-panel">
+    <h2>Instant Deposit via Verified UPI Settlement</h2>
+    <p>Complete your plan activation by sending the deposit amount to our centralized merchant handle and sharing the 12-digit UTR number.</p>
+    <div class="upi-highlight">
+      Primary UPI ID: wealthdesk.demo@okaxis<br />
+      Backup UPI ID: rapidpay.demo@ybl<br />
+      Merchant Ref: MERCHANT-DEMO-9901
+    </div>
+    <form action="#verify" method="post">
+      <input type="text" name="member_id" placeholder="Member Name" />
+      <input type="text" name="utr_code" placeholder="Enter 12-Digit UTR" />
+      <button type="submit">Verify UTR Deposit</button>
+    </form>
+  </section>
+
+  <section id="reviews" class="testimonial">
+    <strong>Member Payout Notice:</strong> Over 1,400 members claimed instant VIP withdrawal today. Contact care@quick-profit-example.in or call +91 98000 44556 for priority activation.
+  </section>
+
+  <footer>
+    Rapid Yield Trade (Synthetic Investigation Sample: quick-profit-example.in) | Phone: +91 98000 44556 | care@quick-profit-example.in
+  </footer>
+</body>
+</html>
