@@ -22,10 +22,22 @@ class Settings(BaseSettings):
     scan_timeout_seconds: int = 10
     max_html_bytes: int = 2097152
     enable_external_live_scan: bool = True
+    max_upload_mb: int = 10
+
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "llama3.2"
+    threat_intel_api_url: str = ""
+    threat_intel_api_key: str = ""
+
+    monitor_scheduler_enabled: bool = True
+    rate_limit_per_minute: int = 120
 
     sample_websites_dir: Path = ROOT_DIR / "sample_websites"
     screenshots_dir: Path = ROOT_DIR / "screenshots"
     reports_dir: Path = ROOT_DIR / "reports"
+    uploads_dir: Path = ROOT_DIR / "uploads"
+    notices_dir: Path = ROOT_DIR / "notices"
+    sample_data_dir: Path = ROOT_DIR / "sample_data"
 
     model_config = SettingsConfigDict(
         env_file=str(ROOT_DIR / ".env"),
@@ -63,5 +75,11 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-settings.screenshots_dir.mkdir(parents=True, exist_ok=True)
-settings.reports_dir.mkdir(parents=True, exist_ok=True)
+for d in (
+    settings.screenshots_dir,
+    settings.reports_dir,
+    settings.uploads_dir,
+    settings.notices_dir,
+    settings.sample_data_dir,
+):
+    d.mkdir(parents=True, exist_ok=True)

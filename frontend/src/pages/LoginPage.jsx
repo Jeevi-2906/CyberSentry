@@ -25,8 +25,8 @@ export function LoginPage() {
     }
   }
 
-  const fillDemo = () => {
-    setUsername('inspector.demo')
+  const fillDemo = (user) => {
+    setUsername(user)
     setPassword('TNPolice@2026')
     setError('')
   }
@@ -44,21 +44,31 @@ export function LoginPage() {
           </div>
         </div>
 
-        <div className="mb-5 p-3 rounded-md bg-blue-500/10 border border-blue-500/30 text-xs text-slate-300">
-          <div className="flex items-center justify-between mb-1">
-            <span className="font-semibold text-blue-300">Demonstration Officer Account</span>
+        <div className="mb-5 p-3 rounded-md bg-blue-500/10 border border-blue-500/30 text-xs text-slate-300 space-y-2">
+          <div className="font-semibold text-blue-300">Demonstration Role Accounts (Password: TNPolice@2026)</div>
+          <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
-              onClick={fillDemo}
-              className="px-2 py-0.5 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-[11px] font-medium"
+              onClick={() => fillDemo('inspector.demo')}
+              className="px-2 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-[11px] font-medium"
             >
-              Use Demo Credentials
+              Inspector (Investigator)
+            </button>
+            <button
+              type="button"
+              onClick={() => fillDemo('supervisor.demo')}
+              className="px-2 py-1 rounded bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-[11px] font-medium"
+            >
+              DSP (Supervisor)
+            </button>
+            <button
+              type="button"
+              onClick={() => fillDemo('analyst.demo')}
+              className="px-2 py-1 rounded bg-slate-700/60 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[11px] font-medium"
+            >
+              Analyst (Read-Only)
             </button>
           </div>
-          <p className="font-mono text-[11px] text-slate-300">
-            Username: <span className="text-white">inspector.demo</span> | Password:{' '}
-            <span className="text-white">TNPolice@2026</span>
-          </p>
         </div>
 
         {error && (

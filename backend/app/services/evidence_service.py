@@ -1,11 +1,11 @@
 import hashlib
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 import uuid
 from sqlalchemy.orm import Session
 from app.config import settings
-from app.models import EvidenceRecord
+from app.models import EvidenceRecord, EvidenceVerification, Officer
 
 
 def compute_sha256_bytes(data: bytes) -> str:
@@ -25,7 +25,7 @@ def store_evidence_record(
     source_info: str,
     artifact_path: str | None = None,
 ) -> EvidenceRecord:
-    """Persist evidence artifact payload with canonical SHA-256 integrity hash."""
+    """Requirement (n): Persist tamper-evident artifact payload with canonical SHA-256 hash."""
     canonical_json = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     digest = compute_sha256_text(canonical_json)
     code = f"EVD-{uuid.uuid4().hex[:8].upper()}"
@@ -39,7 +39,7 @@ def store_evidence_record(
         artifact_payload_json=canonical_json,
         sha256_hash=digest,
         source_info=source_info,
-        collected_at=datetime.utcnow(),
+        collected_at=datetime.now(timezone.utc).replace(tzinfo=None),
         verification_status="recorded",
     )
     db.add(record)
@@ -47,9 +47,9 @@ def store_evidence_record(
     return record
 
 
-def verify_evidence_record(db: Session, record: EvidenceRecord) -> dict:
-    """Recompute SHA-256 hash against stored artifact payload & screenshot file."""
-    now = datetime.utcnow()
+def verify_evidence_record(db: Session, record: EvidenceRecord, officer: Officer | None = None) -> dict:
+    """Recompute SHA-256 hash against stored artifact payload & screenshot file, recording audit trail."""
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     payload_ok = False
     file_ok = True
 
@@ -82,6 +82,16 @@ def verify_evidence_record(db: Session, record: EvidenceRecord) -> dict:
 
     record.last_verified_at = now
     record.verification_status = status
+
+    db.add(EvidenceVerification(
+        evidence_id=record.id,
+        officer_id=officer.id if officer else None,
+        recorded_sha256=record.sha256_hash,
+        recomputed_sha256=recomputed,
+        verification_status=status,
+        notes="Automated SHA-256 integrity verification against stored payload and screenshot file.",
+        verified_at=now,
+    ))
     db.commit()
     db.refresh(record)
 
@@ -92,5 +102,8 @@ def verify_evidence_record(db: Session, record: EvidenceRecord) -> dict:
         "recomputed_sha256": recomputed,
         "verification_status": status,
         "last_verified_at": record.last_verified_at.isoformat(),
-        "integrity_note": "SHA-256 verification confirms artifact data has not changed since collection; it does not prove external website ownership or authenticity.",
+        "integrity_note": (
+            "SHA-256 verification confirms file/artifact integrity against the stored hash since collection; "
+            "it does not independently prove the authenticity, origin, or ownership of external websites."
+        ),
     }

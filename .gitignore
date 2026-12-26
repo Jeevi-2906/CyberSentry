@@ -19,6 +19,10 @@ npm-debug.log*
 # Generated Runtime Artifacts
 screenshots/*.png
 reports/*.pdf
+notices/*.pdf
+notices/*.docx
+uploads/*
+!uploads/.gitkeep
 
 # OS / Editor
 .DS_Store

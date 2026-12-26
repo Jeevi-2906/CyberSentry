@@ -152,7 +152,7 @@ export function WebsiteInvestigationPage() {
               onClick={() => setSelectedDomains(samples.map((s) => s.domain))}
               className="text-xs text-cyan-400 hover:underline"
             >
-              Select All 3 Samples
+              Select All {samples.length} Samples
             </button>
           </div>
           <div className="space-y-2.5">
@@ -243,6 +243,12 @@ export function WebsiteInvestigationPage() {
                     className="w-full h-32 object-cover rounded border border-slate-800"
                   />
                 )}
+                <button
+                  onClick={() => navigate(`/investigations/${inv.id}`)}
+                  className="w-full py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs text-cyan-300"
+                >
+                  Open 11-Tab Investigation
+                </button>
               </div>
             ))}
           </div>

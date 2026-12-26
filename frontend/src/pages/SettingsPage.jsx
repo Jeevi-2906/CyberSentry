@@ -5,20 +5,22 @@ import { useAuth } from '../hooks/useAuth'
 
 export function SettingsPage() {
   const [summary, setSummary] = useState(null)
+  const [auditLogs, setAuditLogs] = useState([])
   const { logout } = useAuth()
 
   useEffect(() => {
     api.settingsSummary().then(setSummary).catch(() => {})
+    api.listAuditLogs().then((r) => setAuditLogs(r.logs || [])).catch(() => {})
   }, [])
 
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-bold text-white flex items-center gap-2">
-          <SettingsIcon className="w-5 h-5 text-cyan-400" /> System &amp; Investigation Settings
+          <SettingsIcon className="w-5 h-5 text-cyan-400" /> User, RBAC &amp; System Settings
         </h2>
         <p className="text-xs text-slate-400 mt-0.5">
-          Officer session details, Scam DNA factor weights, risk thresholds, and sandbox safety policies
+          Officer RBAC permissions, scoring versions, optional local LLM/threat-intel status, safety controls, and audit logs
         </p>
       </div>
 
@@ -26,14 +28,14 @@ export function SettingsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div className="bg-navy-900 border border-slate-800 rounded-lg p-5 space-y-3 text-xs">
             <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Shield className="w-4 h-4 text-cyan-400" /> Authorised Officer Profile
+              <Shield className="w-4 h-4 text-cyan-400" /> Authorised Officer Profile &amp; RBAC
             </h3>
             <div className="space-y-1.5 text-slate-300">
               <div>Name: <span className="text-white font-semibold">{summary.officer.full_name}</span></div>
               <div>Username: <span className="font-mono text-cyan-300">{summary.officer.username}</span></div>
+              <div>Role Code: <span className="font-mono text-blue-300">{summary.officer.role_code}</span> ({summary.officer.role})</div>
               <div>Badge Number: <span className="font-mono">{summary.officer.badge_number}</span></div>
-              <div>Department: {summary.officer.department}</div>
-              <div>Account Type: {summary.officer.is_demo ? 'Demonstration Account' : 'Standard Officer'}</div>
+              <div>Permissions: <span className="font-mono text-emerald-300">{(summary.officer.permissions || []).join(', ')}</span></div>
             </div>
             <button
               onClick={logout}
@@ -44,35 +46,34 @@ export function SettingsPage() {
           </div>
 
           <div className="bg-navy-900 border border-slate-800 rounded-lg p-5 space-y-3 text-xs">
-            <h3 className="text-sm font-semibold text-white">Scam DNA Weighted Formula</h3>
-            <div className="grid grid-cols-2 gap-2 font-mono">
-              {Object.entries(summary.dna_weights).map(([k, w]) => (
-                <div key={k} className="bg-navy-950 border border-slate-800 rounded p-2 flex justify-between">
-                  <span className="uppercase text-slate-400">{k}</span>
-                  <span className="text-cyan-300">{Math.round(w * 100)}%</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-navy-900 border border-slate-800 rounded-lg p-5 space-y-3 text-xs">
-            <h3 className="text-sm font-semibold text-white">Risk Assessment Thresholds</h3>
-            <div className="grid grid-cols-2 gap-2 font-mono">
-              <div className="bg-navy-950 border border-red-500/30 rounded p-2 text-red-300">Critical: 80 - 100</div>
-              <div className="bg-navy-950 border border-orange-500/30 rounded p-2 text-orange-300">High: 60 - 79</div>
-              <div className="bg-navy-950 border border-yellow-500/30 rounded p-2 text-yellow-300">Medium: 30 - 59</div>
-              <div className="bg-navy-950 border border-green-500/30 rounded p-2 text-green-300">Low: 0 - 29</div>
+            <h3 className="text-sm font-semibold text-white">Integrations &amp; Scoring Versions</h3>
+            <div className="space-y-2 font-mono">
+              <div className="p-2 rounded bg-navy-950 border border-slate-800">Website Risk Version: {summary.risk_config?.scoring_version}</div>
+              <div className="p-2 rounded bg-navy-950 border border-slate-800">Payment Risk Version: {summary.payment_risk_config?.scoring_version}</div>
+              <div className="p-2 rounded bg-navy-950 border border-slate-800">Local LLM: {summary.integrations?.local_llm_status}</div>
+              <div className="p-2 rounded bg-navy-950 border border-slate-800">External Threat Intel: {summary.integrations?.external_threat_intel_configured ? 'Configured' : 'Not configured (Local demo fallback active)'}</div>
             </div>
           </div>
 
           <div className="bg-navy-900 border border-slate-800 rounded-lg p-5 space-y-2 text-xs">
-            <h3 className="text-sm font-semibold text-white">Active Sandbox Safety Guardrails</h3>
+            <h3 className="text-sm font-semibold text-white">Active Sandbox &amp; Security Controls</h3>
             {Object.entries(summary.safety_controls).map(([k, v]) => (
               <div key={k} className="flex justify-between border-b border-slate-800/70 py-1.5 font-mono">
                 <span className="text-slate-400">{k}</span>
                 <span className="text-emerald-400">{String(v)}</span>
               </div>
             ))}
+          </div>
+
+          <div className="bg-navy-900 border border-slate-800 rounded-lg p-5 space-y-2 text-xs">
+            <h3 className="text-sm font-semibold text-white">Recent Security Audit Log ({auditLogs.length})</h3>
+            <div className="max-h-56 overflow-y-auto space-y-1.5 font-mono">
+              {auditLogs.map((l) => (
+                <div key={l.id} className="p-2 rounded bg-navy-950 border border-slate-800 text-[11px]">
+                  <span className="text-cyan-300">{l.officer}</span> • <span className="text-white">{l.action}</span> • {l.target_type}:{l.target_id} ({l.created_at?.slice(0, 19)})
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}

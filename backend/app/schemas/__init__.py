@@ -7,6 +7,10 @@ from app.schemas.api_schemas import (
     CompareRequest,
     InvestigationNotesUpdate,
     ComplaintCreate,
+    OfficerVerificationRequest,
+    DraftNoticeRequest,
+    MonitoringCreateRequest,
+    BlacklistCreateRequest,
 )
 
 __all__ = [
@@ -18,4 +22,8 @@ __all__ = [
     "CompareRequest",
     "InvestigationNotesUpdate",
     "ComplaintCreate",
+    "OfficerVerificationRequest",
+    "DraftNoticeRequest",
+    "MonitoringCreateRequest",
+    "BlacklistCreateRequest",
 ]
