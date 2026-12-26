@@ -354,6 +354,7 @@ CyberSentry/
 │   │   └── main.py
 │   ├── tests/
 │   └── requirements.txt
+│
 ├── frontend/
 │   ├── src/
 │   └── package.json
